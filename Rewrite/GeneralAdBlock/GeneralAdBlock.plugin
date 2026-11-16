@@ -4,7 +4,7 @@
 
 [Script]
 http-response ^https:\/\/api\.gamer\.com\.tw\/(?:mobile_app\/anime\/v\d\/(?:token|m3u8)|anime\/v\d\/video_src)\.php(?:\?.*)?$ script-path=https://raw.githubusercontent.com/kewachan/Loon/main/Rewrite/GeneralAdBlock/bahamut-adblock.js?v=1.1.0,tag=Bahamut,requires-body=true,timeout=40
-http-response ^https?:\/\/(www\.)?google\.[^\/]+\/search(?:\/.*)?(?:\?.*)?$ script-path=https://raw.githubusercontent.com/kewachan/Loon/main/Rewrite/GeneralAdBlock/google-adblock.js?v=1.0.20,tag=Google,requires-body=true,timeout=30
+http-response ^https?:\/\/(www\.)?google\.[^\/]+\/search(?:\/.*)?(?:\?.*)?$ script-path=https://raw.githubusercontent.com/kewachan/Loon/main/Rewrite/GeneralAdBlock/google-adblock.js?v=1.0.22,tag=Google,requires-body=true,timeout=30
 http-response ^https?:\/\/comicapi\.manhuashe\.com\/v\d\/.+?$ script-path=https://raw.githubusercontent.com/kewachan/Loon/main/Rewrite/GeneralAdBlock/manhuashe-adblock.js?v=1.0.2,tag=Manhuashe,requires-body=true,timeout=30
 http-response ^https:\/\/legy\.line-apps\.com(?::443)?\/S4(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/kewachan/Loon/main/Rewrite/GeneralAdBlock/line-adblock.js?v=1.0.0,tag=LINE,requires-body=true,binary-body-mode=true,timeout=30
 http-response ^https:\/\/pay\.macaupass\.com\/tdrmp\/appMenu\/getAppMenu\.do(?:\?.*)?$ script-path=https://raw.githubusercontent.com/kewachan/Loon/main/Rewrite/GeneralAdBlock/mpay-adblock.js?v=1.0.6,tag=MPay,requires-body=true,timeout=30
