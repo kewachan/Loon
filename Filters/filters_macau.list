@@ -15,9 +15,6 @@ URL-REGEX,^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/offline(?:\/[^?]*)
 URL-REGEX,^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\/[^?]*)?(?:\?.*)?$
 URL-REGEX,^https:\/\/[^\/]+\.googlevideo\.com\/videoplayback\?.*(?:\?|&)itag=
 
-#Google
-DOMAIN-SUFFIX, imasdk.googleapis.com
-
 #RandomArt
 DOMAIN-SUFFIX, randomdailyart.com
 
@@ -63,6 +60,9 @@ DOMAIN-SUFFIX, ctm.net
 
 #Oasis parking
 DOMAIN-KEYWORD, skyoasis
+
+#Game-853
+DOMAIN-SUFFIX, game-853.com
 
 #Macau government
 DOMAIN-SUFFIX, gov.mo
