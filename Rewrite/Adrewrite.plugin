@@ -2,7 +2,7 @@
 #!author=kewachan
 #!desc=For daily App advertisement blocking and redirect
 #!date=2026-10-25
-#!loon_version=3.5.1(978)
+#!loon_version=3.5.1(983)
 
 [Rewrite]
 ##### Macau #####
@@ -130,8 +130,6 @@ request if ${url} ~= /(https?:\/\/zh.wikipedia.org\/)(zh-hans)(\/.+)/i as urlMat
 request if ${url} ~= /(https?:\/\/zh.wikipedia.org\/)(zh)(\/.+)/i as urlMatch then redirect(302, "${urlMatch.1}zh-hk${urlMatch.3}")
 
 #Google
-request if ${url} ~= /^(https?:\/\/www\.google\.com\/search\?)(?!(?:[^&#]*&)*(?:udm|tbm)=)(q=[^&#]+(?:&[^&#]*)*?)&client=[^&#]*([^#]*)(#.*|)$/i as urlMatch then redirect(302, "${urlMatch.1}${urlMatch.2}${urlMatch.3}&gl=hk&safe=off&udm=14${urlMatch.4}")
-request if ${url} ~= /^(https?:\/\/www\.google\.com\/search\?)(?=(?:[^&#]*&)*q=[^&#]+)(?!(?:[^&#]*&)*(?:udm|tbm)=)(?!q=[^&#]+(?:&[^&#]*)*&client=)([^#]+)(#.*|)$/i as urlMatch then redirect(302, "${urlMatch.1}udm=14&${urlMatch.2}${urlMatch.3}")
 request if ${url} ~= /^https?:\/\/www\.google\.com\/ads\/on-device\/conversions/i then reject(404)
 request if ${url} ~= /^https?:\/\/play\.google\.com\/newsstand\/api\/v3\/people\/me\/analytics/i then reject(404)
 request if ${url} ~= /^https?:\/\/cse\.google\.com\/adsense\/search\/async-ads\.js/i then reject(404)
@@ -156,6 +154,9 @@ request if ${url} ~= /^https?:\/\/d\.alicdn\.com\/alilog\/mlog\/aplus\//i then r
 
 #ByteDance
 request if ${url} ~= /^https?:\/\/sf19-static\.i18n-pglstatp\.com\/obj\/ad-pattern-sg\/3p_monitor/i then reject(404)
+
+[Script]
+request if ${url} ~= /^https?:\/\/www\.google\.com\/search\?/ then script("https://raw.githubusercontent.com/kewachan/Loon/main/Rewrite/google-search.request.js?v=20261213-1") with tag="Google Search Redirect", timeout=5
 
 [Mitm]
 hostname = wikipedia.org, *.wikipedia.org, google.com, *.google.com, *.ctm.net, *.macaumovie.com, *.namkwong.com.mo, *.mo.gov.mo, *.tikbee.com, *.macaupass.com, *.mfoodapp.com, *.xiaohongshu.com, *.rnote.com, *.manhuashe.com, *.lihkg.com, a.line.me, gw.line.naver.jp, legy.line-apps.com, w.line.me, sch.line.me, static.line-scdn.net, web-mmap-pay.line-apps.com, scdn.line-apps.com, crs-event.line.me, cix.line-apps.com, api.whatsapp.net, dit.whatsapp.net, *.amap.com, *.pinterest.com, *.4gamers.com.tw, *.ampproject.org, *.shoalter.com, *.fanpiece.com, unwire.hk, *.idownloadblog.com, *.mobile01.com, *.yimg.com, *.alicdn.com, *.i18n-pglstatp.com
